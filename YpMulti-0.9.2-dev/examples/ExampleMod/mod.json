@@ -1,0 +1,22 @@
+{
+  "id": "examplemod",
+  "name": "Example Script Mod",
+  "version": "1.0.0",
+  "authors": [
+    "Example Author"
+  ],
+  "language": [
+    "emer",
+    "js"
+  ],
+  "entrypoints": {
+    "emer": "main.emer",
+    "js": "main.js"
+  },
+  "dependencies": {},
+  "optional-dependencies": {},
+  "client-side": false,
+  "server-side": false,
+  "client-and-server-side": false,
+  "client-and-server-side-allow": true
+}

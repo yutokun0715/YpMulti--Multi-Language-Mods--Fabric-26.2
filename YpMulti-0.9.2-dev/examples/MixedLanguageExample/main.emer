@@ -1,0 +1,14 @@
+MOD {
+    表示("Emer entrypoint started");
+
+    js {
+        console.log("Hello from JavaScript embedded in Emer!");
+        on("player_join", function(player) {
+            player.sendMessage("JS says hello, " + player.name);
+        });
+    }
+
+    イベント player_join(player) {
+        player.send_message("Emer says welcome, " + player.name);
+    }
+}

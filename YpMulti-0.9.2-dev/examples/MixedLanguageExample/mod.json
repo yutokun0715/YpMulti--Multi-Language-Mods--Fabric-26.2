@@ -1,0 +1,22 @@
+{
+  "id": "mixed-language-example",
+  "name": "Mixed Language Example",
+  "version": "0.1.0",
+  "authors": [
+    "YpMulti"
+  ],
+  "language": [
+    "emer",
+    "js"
+  ],
+  "entrypoints": {
+    "emer": "main.emer",
+    "js": "main.js"
+  },
+  "dependencies": {},
+  "optional-dependencies": {},
+  "client-side": false,
+  "server-side": true,
+  "client-and-server-side": false,
+  "client-and-server-side-allow": false
+}
