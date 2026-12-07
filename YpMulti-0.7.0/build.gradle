@@ -16,6 +16,20 @@ dependencies {
     implementation "com.google.code.gson:gson:2.13.1"
 }
 
+def fabricApiMinecraftVersion = "+${project.minecraft_version}"
+configurations.configureEach {
+    resolutionStrategy.componentSelection {
+        all { selection ->
+            def candidate = selection.candidate
+            if (candidate.group == "net.fabricmc.fabric-api" &&
+                candidate.module == "fabric-api" &&
+                !candidate.version.endsWith(fabricApiMinecraftVersion)) {
+                selection.reject("Fabric API must target Minecraft ${project.minecraft_version}")
+            }
+        }
+    }
+}
+
 processResources {
     inputs.property "version", project.version
     filesMatching("fabric.mod.json") {

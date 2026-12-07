@@ -112,17 +112,17 @@ public final class JavaScriptEngine {
     }
 
     private Scriptable playerFacade(Context cx, MinecraftApi.PlayerObject player) {
-        ScriptableObject object = cx.newObject(scope);
-        object.defineProperty("name", player.name(), ScriptableObject.READONLY);
-        object.defineProperty("uuid", player.uuid(), ScriptableObject.READONLY);
-        object.defineProperty("health", player.health(), ScriptableObject.READONLY);
-        object.defineProperty("max_health", player.maxHealth(), ScriptableObject.READONLY);
+        Scriptable object = cx.newObject(scope);
+        ScriptableObject.defineProperty(object, "name", player.name(), ScriptableObject.READONLY);
+        ScriptableObject.defineProperty(object, "uuid", player.uuid(), ScriptableObject.READONLY);
+        ScriptableObject.defineProperty(object, "health", player.health(), ScriptableObject.READONLY);
+        ScriptableObject.defineProperty(object, "max_health", player.maxHealth(), ScriptableObject.READONLY);
         Function sendMessage = nativeFunction(args -> {
             player.sendMessage(args.length == 0 ? "" : Context.toString(args[0]));
             return Undefined.instance;
         });
-        object.defineProperty("send_message", sendMessage, ScriptableObject.READONLY);
-        object.defineProperty("sendMessage", sendMessage, ScriptableObject.READONLY);
+        ScriptableObject.defineProperty(object, "send_message", sendMessage, ScriptableObject.READONLY);
+        ScriptableObject.defineProperty(object, "sendMessage", sendMessage, ScriptableObject.READONLY);
         return object;
     }
 
