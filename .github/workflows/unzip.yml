@@ -1,0 +1,24 @@
+name: Auto Unzip
+on:
+  push:
+    paths:
+      - '**.zip'
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip and remove zip
+        run: |
+          for z in *.zip; do
+            unzip -o "$z"
+            rm "$z"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add .
+          git commit -m "Auto unzip" || exit 0
+          git push
