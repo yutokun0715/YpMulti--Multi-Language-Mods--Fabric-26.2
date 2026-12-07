@@ -1,0 +1,5 @@
+MOD "DependentExample" {
+    イベント script_loaded() {
+        print("依存先の ExampleMod より後に読み込まれました！");
+    }
+}

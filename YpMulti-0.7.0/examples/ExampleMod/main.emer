@@ -1,0 +1,14 @@
+MOD "ExampleMod" {
+    イベント player_join(player) {
+        player.send_message("ようこそ、" + player.name + "！");
+        broadcast(player.name + " が参加しました！");
+    }
+
+    イベント player_leave(player) {
+        broadcast(player.name + " が退出しました。");
+    }
+
+    イベント player_death(player) {
+        broadcast(player.name + " が倒れました。");
+    }
+}
