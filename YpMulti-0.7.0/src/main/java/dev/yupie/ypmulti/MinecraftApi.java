@@ -54,7 +54,7 @@ final class MinecraftApi {
 
         @Override public Object get(String member) {
             return switch (member) {
-                case "name" -> player.getGameProfile().getName();
+                case "name" -> player.nameAndId().name();
                 case "uuid" -> player.getUUID().toString();
                 case "health" -> (double) player.getHealth();
                 case "max_health" -> (double) player.getMaxHealth();

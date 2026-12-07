@@ -6,8 +6,9 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.permissions.Permissions;
 
-import static net.minecraft.server.commands.Commands.literal;
+import static net.minecraft.commands.Commands.literal;
 
 /** Connects Fabric lifecycle, player and command events to YpMulti. */
 final class MinecraftEventBridge {
@@ -22,7 +23,7 @@ final class MinecraftEventBridge {
 
         ServerLivingEntityEvents.AFTER_DEATH.register((entity, damageSource) -> {
             if (entity instanceof ServerPlayer player) {
-                ScriptModRuntime.fire("player_death", player.getServer(),
+                ScriptModRuntime.fire("player_death", player.level().getServer(),
                         new MinecraftApi.PlayerObject(player));
             }
         });
@@ -36,7 +37,7 @@ final class MinecraftEventBridge {
 
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
                 dispatcher.register(literal("ypmulti")
-                        .requires(source -> source.hasPermission(2))
+                        .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
                         .then(literal("reload").executes(context -> {
                             int loaded = ScriptModManager.reload(context.getSource().getServer());
                             context.getSource().sendSuccess(

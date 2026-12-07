@@ -54,7 +54,7 @@ The exposed player object is an allowlist; it does not expose raw Minecraft obje
 - Metadata side flags are validated but do not yet control runtime loading.
 - Dependencies are ordered and checked, but there is no public library-sharing API.
 - JavaScript, Java and Kotlin script engines are not implemented.
-- Gradle build and in-game testing have not yet been verified.
+- Gradle build is verified; in-game testing has not yet been performed.
 
 ## Build
 
